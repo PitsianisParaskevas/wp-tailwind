@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WP tailwind | Pipeline</title>
+    <link href="../dist/output.css" rel="stylesheet" />
+  </head>
+
+  <body class="text-gray-800">
+    <!-- Header / Navigation -->
+    <header
+      class="relative z-20 border-b border-gray-100 bg-white/90 backdrop-blur-sm"
+    >
+      <div
+        class="flex items-center justify-between px-6 py-6 mx-auto max-w-7xl lg:px-10"
+      >
+        <div class="flex items-center gap-3">
+          <a href="./index.html">
+            <img
+              src="./assets/images/panosome_gmbh_logo.png"
+              alt="Panosome logo"
+              width="100"
+              class="relative z-10 max-w-full"
+            />
+          </a>
+        </div>
+
+        <nav class="items-center hidden gap-8 md:flex">
+          <a
+            href="./about.html"
+            class="relative text-base font-medium text-gray-700 transition hover:text-[#25AFB4]"
+          >
+            About us
+          </a>
+
+          <a
+            href="./science.html"
+            class="relative text-base font-medium text-gray-700 transition hover:text-[#25AFB4]"
+          >
+            Our Science
+          </a>
+
+          <a
+            href="./pipeline.html"
+            class="relative text-base font-medium text-[#25AFB4] transition after:absolute after:left-0 after:-bottom-2 after:h-[2px] after:w-full after:rounded-full after:bg-[#25AFB4] after:content-['']"
+          >
+            Pipeline
+          </a>
+
+          <a
+            href="./carrer.html"
+            class="relative text-base font-medium text-gray-700 transition hover:text-[#25AFB4]"
+          >
+            Career
+          </a>
+
+          <a
+            href="./news.html"
+            class="relative text-base font-medium text-gray-700 transition hover:text-[#25AFB4]"
+          >
+            News
+          </a>
+
+          <a
+            href="./contact.html"
+            class="inline-block text-base rounded-md bg-[#25AFB4] px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-[#1f979b]"
+          >
+            Contact us
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <main>
+      <!-- Where -->
+      <section class="py-20">
+        <div
+          class="grid items-center gap-12 px-6 mx-auto max-w-7xl lg:grid-cols-2 lg:px-10"
+        >
+          <!-- LEFT: Image -->
+          <div class="relative flex justify-center lg:justify-start">
+            <div
+              class="absolute w-64 h-64 rounded-full bg-[#25AFB4]/20 blur-3xl"
+            ></div>
+
+            <img
+              src="./assets/images/1600934536_Blick-auf-Heidelberg-und-die-Alte-Bruecke.jpg"
+              alt="About Panosome"
+              class="relative z-10 max-w-full transition duration-500 ease-out shadow-xl rounded-xl hover:scale-105"
+            />
+          </div>
+
+          <!-- RIGHT: Content -->
+
+          <div>
+            <h2 class="mt-3 text-3xl font-bold text-gray-900">
+              Located in Heidelberg
+            </h2>
+            <p class="mt-4 leading-7 text-gray-600">
+              Panosome GmbH is located in the thriving R&D environment of
+              Heidelberg, Germany. Heidelberg is the oldest university town of
+              Germany harboring research centers and institutes such the
+              European Molecular Biology Laboratory (EMBL), European Molecular
+              Biology Organization (EMBO), the German Cancer Research Center
+              (DKFZ), Max Planck Institute for Medical Research, Max Planck
+              Institute for Astronomy, and the Max Planck Institute for Nuclear
+              Physics. Panosome was spun off from the German Cancer Research
+              Center and shares in the rich Heidelberg culture of startup
+              enterprises in diverse scientific fields.
+            </p>
+
+            <div class="mt-8">
+              <a
+                href="#"
+                class="inline-block rounded-md bg-[#25AFB4] px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-[#1f979b]"
+              >
+                Get Directions
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#071024] py-16 text-white">
+      <div
+        class="grid grid-cols-1 gap-12 px-6 mx-auto max-w-7xl lg:px-10 md:grid-cols-3"
+      >
+        <!-- Column 1 -->
+        <div>
+          <div class="flex items-center gap-3 mb-5">
+            <a href="./index.html">
+              <img
+                src="./assets/images/panosome_gmbh_logo.png"
+                alt="Panosome logo"
+                width="100"
+                class="relative z-10 max-w-full"
+              />
+            </a>
+          </div>
+
+          <p class="mb-5 text-white/70">Panosome GmbH Biotechnology Research</p>
+
+          <div class="space-y-3 text-sm text-white/70">
+            <p>Email: panosome@panosome.com</p>
+            <p>
+              Panosome GmbH BDC Heidelberg Carl-Friedrich-Gauß-Ring 5 69124
+              Heidelberg Germany
+            </p>
+            <a
+              href="#"
+              class="flex items-center gap-3 text-sm transition text-white/70 hover:text-white"
+              aria-label="LinkedIn Profile"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                class="h-8 w-8 text-[#ECFEFF]"
+                aria-hidden="true"
+              >
+                <path
+                  d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM8.34 17.34V10.37H6.02V17.34H8.34ZM7.18 9.42A1.35 1.35 0 1 0 7.18 6.72A1.35 1.35 0 1 0 7.18 9.42ZM17.98 17.34V13.5C17.98 11.44 16.88 10.48 15.42 10.48C14.24 10.48 13.71 11.13 13.41 11.59V10.37H11.09C11.12 11.18 11.09 17.34 11.09 17.34H13.41V13.45C13.41 13.24 13.43 13.03 13.49 12.88C13.66 12.46 14.03 12.02 14.68 12.02C15.54 12.02 15.88 12.67 15.88 13.63V17.34H17.98Z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 2 -->
+        <div>
+          <h3 class="mb-5 text-lg font-semibold">Quick Links</h3>
+          <ul class="space-y-3 text-sm text-white/70">
+            <li>
+              <a href="./about.html" class="transition hover:text-white"
+                >About Us</a
+              >
+            </li>
+            <li>
+              <a href="./science.html" class="transition hover:text-white"
+                >Our Science</a
+              >
+            </li>
+            <li>
+              <a href="./pipeline.html" class="transition hover:text-white"
+                >Pipeline</a
+              >
+            </li>
+            <li>
+              <a href="./carrer.html" class="transition hover:text-white"
+                >Career</a
+              >
+            </li>
+            <li>
+              <a href="./news.html" class="transition hover:text-white"
+                >Latest News</a
+              >
+            </li>
+            <li>
+              <a href="./contact.html" class="transition hover:text-white"
+                >Contact</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 3 -->
+        <div>
+          <h3 class="mb-5 text-lg font-semibold">Partner With Us</h3>
+          <p class="mb-6 text-sm leading-6 text-white/70">
+            Explore collaboration opportunities, research partnerships, and
+            scientific solutions with Panosome.
+          </p>
+
+          <a
+            href="./contact.html"
+            class="inline-block rounded-md bg-[#25AFB4] px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-[#1f979b]"
+          >
+            Contact Our Team
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
