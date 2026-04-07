@@ -5,5 +5,63 @@
     Primary Color: #25AFB4
     Background Dark Blue: #071024
 */
+.science-story {
+  position: relative;
+  height: 500vh; /* 5 steps = 5 viewport heights */
+}
 
-/* class="inline-block rounded-md bg-[#25AFB4] px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-[#1f979b]" */
+.science-sticky {
+  position: sticky;
+  top: 0;
+}
+
+.science-card {
+  opacity: 0;
+  transform: translateY(30px) scale(0.98);
+  pointer-events: none;
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease;
+}
+
+.science-card.is-active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.science-hotspot {
+  opacity: 0.25;
+  transform: scale(1);
+  box-shadow: 0 0 0 0 rgba(37, 175, 180, 0.25);
+}
+
+.science-hotspot.is-active {
+  opacity: 1;
+  transform: scale(1.35);
+  box-shadow: 0 0 0 12px rgba(37, 175, 180, 0.12);
+}
+
+@media (max-width: 1023px) {
+  .science-story {
+    height: auto;
+  }
+
+  .science-sticky {
+    position: relative;
+    min-height: auto;
+  }
+
+  .science-card {
+    position: relative !important;
+    inset: auto !important;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+    margin-top: 1rem;
+  }
+
+  .science-hotspot {
+    display: none;
+  }
+}
