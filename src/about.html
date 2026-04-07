@@ -73,60 +73,184 @@
     </header>
 
     <main>
-      <!-- Mission & Vission -->
+      <!-- about -->
       <section class="py-20">
         <div
           class="grid items-center gap-12 px-6 mx-auto max-w-7xl lg:grid-cols-2 lg:px-10"
         >
-          <!-- LEFT: Image -->
-          <div class="relative flex justify-center lg:justify-start">
+          <!-- LEFT: Text -->
+          <div>
+            <p class="mt-8 text-lg leading-8 text-gray-600">
+              Panosome is a biotechnology company developing a proprietary
+              platform for the generation of antibodies against small molecules,
+              peptides, and complex biological targets.
+            </p>
+
+            <p class="mt-6 text-lg leading-8 text-gray-600">
+              The company was founded to address a fundamental limitation in
+              conventional antibody discovery: the difficulty of generating
+              high-quality antibodies against certain classes of antigens,
+              including small molecules, sugars, and lipids.
+            </p>
+
+            <p class="mt-6 text-lg leading-8 text-gray-600">
+              By rethinking how antigens are presented to the immune system,
+              Panosome aims to expand what is possible in antibody generation.
+            </p>
+          </div>
+
+          <!-- RIGHT: Image -->
+          <div class="relative flex justify-center lg:justify-end">
+            <!-- Glow -->
             <div
-              class="absolute w-64 h-64 rounded-full bg-[#25AFB4]/20 blur-3xl"
+              class="absolute h-64 w-64 rounded-full bg-[#25AFB4]/20 blur-3xl"
             ></div>
 
             <img
-              src="./assets/images/professional-scientific-medical-staff-looking-camera-modern-equipped-lab-team-doctors-examining-virus-evolution-with-high-tech-chemistry-tools-scientific-research-vaccine-development.jpg"
-              alt="About Panosome"
+              src="./assets/images/view-laboratory-test-tube-samples.jpg"
+              alt="Biotech research"
               class="relative z-10 max-w-full transition duration-500 ease-out shadow-xl rounded-xl hover:scale-105"
             />
           </div>
+        </div>
+      </section>
 
-          <!-- RIGHT: Content -->
-          <div>
-            <!-- Mission -->
-            <div class="mb-8">
-              <div class="flex items-center gap-3">
+      <!-- Mission & Vission -->
+      <section
+        class="relative overflow-hidden py-24 bg-[linear-gradient(to_bottom,#ffffff,#f8fbfc)]"
+      >
+        <!-- soft background accents -->
+        <div class="absolute inset-0 pointer-events-none">
+          <div
+            class="absolute left-1/2 top-10 h-72 w-72 -translate-x-1/2 rounded-full bg-[#25AFB4]/10 blur-3xl"
+          ></div>
+          <div
+            class="absolute w-64 h-64 rounded-full right-10 bottom-10 bg-cyan-100/60 blur-3xl"
+          ></div>
+        </div>
+
+        <div class="relative max-w-6xl px-6 mx-auto lg:px-10">
+          <!-- Section Intro -->
+          <div class="max-w-2xl mx-auto mb-16 text-center reveal reveal-up">
+            <span
+              class="inline-block text-sm font-semibold uppercase tracking-[0.22em] text-[#25AFB4]"
+            >
+              Mission & Vision
+            </span>
+            <h2
+              class="mt-4 text-4xl font-bold tracking-tight text-[#081225] md:text-5xl"
+            >
+              What drives Panosome
+            </h2>
+            <p class="mt-6 text-lg leading-8 text-gray-600">
+              Our scientific work is guided by a clear purpose: to expand what
+              is possible in antibody discovery and create meaningful value
+              through innovation, precision, and long-term collaboration.
+            </p>
+          </div>
+
+          <!-- Cards Stack -->
+          <div class="relative max-w-4xl mx-auto space-y-10">
+            <!-- subtle center line -->
+            <div
+              class="absolute left-1/2 top-0 hidden h-full w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-[#25AFB4]/20 to-transparent lg:block"
+            ></div>
+
+            <!-- Mission Card -->
+            <div class="relative reveal reveal-left">
+              <div class="lg:mr-20">
                 <div
-                  class="flex items-center justify-center w-16 h-16 rounded-full bg-cyan-50"
-                >
-                  <i data-lucide="target" class="w-8 h-8 text-[#25AFB4]"></i>
-                </div>
-                <h3 class="text-xl font-semibold text-gray-900">Our Mission</h3>
-              </div>
+                  class="absolute -left-4 top-8 h-24 w-24 rounded-full bg-[#25AFB4]/10 blur-2xl"
+                ></div>
 
-              <p class="mt-3 ml-8 leading-relaxed text-gray-600">
-                Our mission is to deliver innovative and reliable biotechnology
-                solutions that empower research, accelerate discovery, and
-                create long-term value for our partners.
-              </p>
+                <div
+                  class="relative overflow-hidden rounded-[2rem] border border-white/70 bg-white/70 p-8 shadow-[0_10px_40px_rgba(2,12,27,0.07)] backdrop-blur-xl transition duration-500 hover:-translate-y-1 hover:shadow-[0_16px_50px_rgba(2,12,27,0.12)] md:p-10"
+                >
+                  <div
+                    class="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.45),rgba(255,255,255,0.08))]"
+                  ></div>
+
+                  <div
+                    class="relative flex flex-col gap-6 sm:flex-row sm:items-start"
+                  >
+                    <div
+                      class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-cyan-50 ring-1 ring-[#25AFB4]/10 shadow-sm"
+                    >
+                      <i
+                        data-lucide="target"
+                        class="h-8 w-8 text-[#25AFB4]"
+                      ></i>
+                    </div>
+
+                    <div class="max-w-2xl">
+                      <p
+                        class="text-xs font-semibold uppercase tracking-[0.2em] text-[#25AFB4]"
+                      >
+                        Our Mission
+                      </p>
+                      <h3
+                        class="mt-2 text-2xl font-semibold text-[#081225] md:text-3xl"
+                      >
+                        Expanding what is possible in antibody discovery
+                      </h3>
+                      <p class="mt-4 text-lg leading-8 text-gray-600">
+                        Our mission is to develop innovative and reliable
+                        biotechnology solutions that help overcome the
+                        limitations of conventional antibody generation and
+                        support progress across research, diagnostics, and
+                        therapeutics.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <!-- Vision -->
-            <div>
-              <div class="flex items-center gap-3">
+            <!-- Vision Card -->
+            <div class="relative reveal reveal-right delay-1">
+              <div class="lg:ml-20">
                 <div
-                  class="flex items-center justify-center w-16 h-16 rounded-full bg-cyan-50"
-                >
-                  <i data-lucide="eye" class="w-8 h-8 text-[#25AFB4]"></i>
-                </div>
-                <h3 class="text-xl font-semibold text-gray-900">Our Vision</h3>
-              </div>
+                  class="absolute w-24 h-24 rounded-full -right-4 top-8 bg-cyan-200/40 blur-2xl"
+                ></div>
 
-              <p class="mt-3 ml-8 leading-relaxed text-gray-600">
-                Our vision is to shape the future of biotechnology by driving
-                progress through scientific innovation, trusted collaboration,
-                and a commitment to excellence.
-              </p>
+                <div
+                  class="relative overflow-hidden rounded-[2rem] border border-white/70 bg-white/70 p-8 shadow-[0_10px_40px_rgba(2,12,27,0.07)] backdrop-blur-xl transition duration-500 hover:-translate-y-1 hover:shadow-[0_16px_50px_rgba(2,12,27,0.12)] md:p-10"
+                >
+                  <div
+                    class="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.45),rgba(255,255,255,0.08))]"
+                  ></div>
+
+                  <div
+                    class="relative flex flex-col gap-6 sm:flex-row sm:items-start"
+                  >
+                    <div
+                      class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-cyan-50 ring-1 ring-[#25AFB4]/10 shadow-sm"
+                    >
+                      <i data-lucide="eye" class="h-8 w-8 text-[#25AFB4]"></i>
+                    </div>
+
+                    <div class="max-w-2xl">
+                      <p
+                        class="text-xs font-semibold uppercase tracking-[0.2em] text-[#25AFB4]"
+                      >
+                        Our Vision
+                      </p>
+                      <h3
+                        class="mt-2 text-2xl font-semibold text-[#081225] md:text-3xl"
+                      >
+                        Shaping the future of biotechnology through precision
+                        and collaboration
+                      </h3>
+                      <p class="mt-4 text-lg leading-8 text-gray-600">
+                        Our vision is to build a trusted biotechnology platform
+                        that drives scientific progress through innovation,
+                        strong partnerships, and a commitment to excellence in
+                        solving difficult biological challenges.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
