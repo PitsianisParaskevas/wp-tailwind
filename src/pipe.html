@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pipeline</title>
+    <link href="../dist/output.css" rel="stylesheet" />
+
+    <style>
+  .pipeline-shell {
+    border: 1px solid #e5e7eb;
+    border-radius: 28px;
+    background: white;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+
+  .pipeline-head,
+  .pipeline-row {
+    display: grid;
+    grid-template-columns: minmax(320px, 1.1fr) minmax(420px, 1fr);
+    gap: 2rem;
+  }
+
+  .pipeline-head {
+    padding: 1.25rem 2rem;
+    border-bottom: 1px solid #e5e7eb;
+    align-items: end;
+  }
+
+  .pipeline-row {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid #f1f5f9;
+    align-items: center;
+  }
+
+  .pipeline-row:last-child {
+    border-bottom: none;
+  }
+
+  .pipeline-stages-header,
+  .pipeline-progress {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .pipeline-stage-label {
+    font-size: 11px;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #64748b;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .pipeline-progress-segment {
+    height: 14px;
+    border-radius: 999px;
+    background: #e5e7eb;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .pipeline-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: #25afb4;
+    transition: width 0.35s ease;
+  }
+
+  .pipeline-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 14px;
+    color: #475569;
+  }
+
+  .pipeline-pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 0.35rem 0.75rem;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .pipeline-pill--category-oncology {
+    background: #ecfeff;
+    color: #0f766e;
+  }
+
+  .pipeline-pill--category-others {
+    background: #f0fdf4;
+    color: #166534;
+  }
+
+  .pipeline-pill--stage {
+    background: rgba(37, 175, 180, 0.1);
+    color: #1d8e93;
+  }
+
+  .pipeline-partnering {
+    margin-top: 0.75rem;
+    font-size: 14px;
+    color: #64748b;
+  }
+
+  .pipeline-mobile-stage-labels {
+    display: none;
+  }
+
+  @media (max-width: 1023px) {
+    .pipeline-head {
+      display: none;
+    }
+
+    .pipeline-row {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      padding: 1.25rem 1.25rem;
+    }
+
+    .pipeline-mobile-stage-labels {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .pipeline-shell {
+      border-radius: 22px;
+    }
+  }
+</style>
+  </head>
+
+  <body class="bg-gray-50 text-slate-800">
+    <section class="py-20">
+      <div class="px-6 mx-auto max-w-7xl lg:px-10">
+        <div class="max-w-3xl mb-12">
+          <p
+            class="mb-3 text-sm font-semibold tracking-[0.2em] uppercase text-[#25AFB4]"
+          >
+            Pipeline Overview
+          </p>
+          <h2 class="mb-4 text-4xl font-bold tracking-tight text-slate-900">
+            Our Development Pipeline
+          </h2>
+          <p class="text-lg leading-8 text-slate-600">
+            A snapshot of active programs across discovery and early development
+            stages.
+          </p>
+        </div>
+
+        <div class="pipeline-shell">
+          <div class="pipeline-head">
+            <div>
+              <p class="text-xs font-semibold tracking-[0.16em] uppercase text-slate-400">
+                Program
+              </p>
+            </div>
+
+            <div class="pipeline-stages-header">
+              <div class="pipeline-stage-label">Discovery</div>
+              <div class="pipeline-stage-label">Lead Selection</div>
+              <div class="pipeline-stage-label">IND Enabling</div>
+              <div class="pipeline-stage-label">Phase 1</div>
+            </div>
+          </div>
+
+          <div id="pipelineList"></div>
+        </div>
+      </div>
+    </section>
+
+    <script type="module" src="./assets/js/pipeline-section.js"></script>
+  </body>
+</html>

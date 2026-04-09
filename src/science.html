@@ -5,10 +5,195 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>WP tailwind | Science</title>
     <link href="../dist/output.css" rel="stylesheet" />
+
+    <style>
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        background: #fff;
+      }
+
+      .story-shell {
+        height: calc(100vh - 97px);
+        overflow: hidden;
+        background: #f8fbfc;
+      }
+
+      .story-scroll {
+        height: 100%;
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-width: thin;
+      }
+
+      .story-track {
+        position: relative;
+        min-height: 280vh;
+      }
+
+      .story-sticky {
+        position: sticky;
+        top: 0;
+        height: calc(100vh - 97px);
+        display: flex;
+        align-items: center;
+      }
+
+      .parallax-stage {
+        position: relative;
+        width: 100%;
+        min-height: 560px;
+      }
+
+      .parallax-bg {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        will-change: transform;
+      }
+
+      .parallax-bg-shape {
+        width: 720px;
+        height: 360px;
+        border-radius: 9999px;
+        background: rgba(34, 211, 238, 0.15);
+        filter: blur(70px);
+      }
+
+      .parallax-image-wrap {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        will-change: transform;
+      }
+
+      .story-image {
+        width: 100%;
+        max-width: 760px;
+        display: block;
+        transform-origin: center center;
+        will-change: transform;
+        filter: drop-shadow(0 24px 40px rgba(2, 12, 27, 0.16));
+      }
+
+      .story-dot {
+        position: absolute;
+        z-index: 3;
+        width: 16px;
+        height: 16px;
+        border-radius: 9999px;
+        background: rgba(37, 175, 180, 0.18);
+        border: 2px solid rgba(37, 175, 180, 0.45);
+        box-shadow: 0 0 0 10px rgba(37, 175, 180, 0.08);
+        transition:
+          transform 0.35s ease,
+          background 0.35s ease,
+          border-color 0.35s ease,
+          box-shadow 0.35s ease,
+          opacity 0.35s ease;
+        will-change: transform;
+      }
+
+      .story-dot.is-active {
+        background: #25afb4;
+        border-color: #25afb4;
+        transform: scale(1.18);
+        box-shadow: 0 0 0 14px rgba(37, 175, 180, 0.14);
+      }
+
+      .content-parallax {
+        will-change: transform;
+      }
+
+      .story-card-wrap {
+        position: relative;
+        min-height: 320px;
+        margin-top: 2.5rem;
+      }
+
+      .story-card {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transform: translateY(50px) scale(0.98);
+        transition:
+          opacity 0.45s ease,
+          transform 0.45s ease;
+        pointer-events: none;
+      }
+
+      .story-card.is-active {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        pointer-events: auto;
+      }
+
+      .story-card-panel {
+        border-radius: 2rem;
+        border: 1px solid rgb(243 244 246);
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(12px);
+        padding: 2rem;
+        box-shadow: 0 8px 30px rgba(2, 12, 27, 0.06);
+      }
+
+      @media (max-width: 1023px) {
+        .story-shell {
+          height: auto;
+          overflow: visible;
+        }
+
+        .story-scroll {
+          height: auto;
+          overflow: visible;
+        }
+
+        .story-track {
+          min-height: auto;
+        }
+
+        .story-sticky {
+          position: relative;
+          height: auto;
+          padding: 4rem 0;
+        }
+
+        .story-card-wrap {
+          min-height: auto;
+        }
+
+        .story-card {
+          position: relative;
+          inset: auto;
+          opacity: 1 !important;
+          transform: none !important;
+          pointer-events: auto;
+          margin-bottom: 1.25rem;
+        }
+
+        .parallax-bg,
+        .parallax-image-wrap,
+        .content-parallax,
+        .story-dot {
+          transform: none !important;
+        }
+
+        .story-dot {
+          display: none;
+        }
+      }
+    </style>
   </head>
 
   <body class="text-gray-800">
-    <!-- Header / Navigation -->
+    <!-- Header -->
     <header
       class="relative z-20 border-b border-gray-100 bg-white/90 backdrop-blur-sm"
     >
@@ -64,7 +249,7 @@
 
           <a
             href="./contact.html"
-            class="inline-block text-base rounded-md bg-[#25AFB4] px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-[#1f979b]"
+            class="inline-block rounded-md bg-[#25AFB4] px-6 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-[#1f979b]"
           >
             Contact us
           </a>
@@ -72,185 +257,177 @@
       </div>
     </header>
 
-    <!-- Page Content -->
     <main>
-      <section class="relative bg-white science-story" id="science-story">
-        <div class="px-6 mx-auto max-w-7xl lg:px-10">
-          <div class="relative grid grid-cols-1 gap-12 lg:grid-cols-12">
-            <!-- Left visual -->
-            <div class="lg:col-span-7">
-              <div class="flex items-center min-h-screen science-sticky">
-                <div class="relative w-full min-h-[560px]">
-                  <!-- background stage -->
-                  <div class="absolute inset-0">
-                    <div
-                      class="absolute left-1/2 top-1/2 h-[320px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-50/80 blur-3xl"
-                    ></div>
+      <section id="trypanosoma-story" class="bg-[#f8fbfc]">
+        <div class="story-shell">
+          <div id="storyScroll" class="story-scroll">
+            <div class="story-track">
+              <div class="px-6 mx-auto max-w-7xl lg:px-10">
+                <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
+                  <!-- Left -->
+                  <div class="lg:col-span-7">
+                    <div class="story-sticky">
+                      <div class="parallax-stage">
+                        <div id="parallaxBg" class="parallax-bg">
+                          <div class="parallax-bg-shape"></div>
+                        </div>
+
+                        <div id="parallaxImageWrap" class="parallax-image-wrap">
+                          <img
+                            id="storyImage"
+                            src="./assets/images/Gemini_Generated_Image_wkxzcwkxzcwkxzcw-removebg-preview.png"
+                            alt="Trypanosome"
+                            class="story-image"
+                          />
+                        </div>
+
+                        <span
+                          class="story-dot is-active left-[12%] top-[66%]"
+                          data-step="0"
+                        ></span>
+                        <span
+                          class="story-dot left-[36%] top-[55%]"
+                          data-step="1"
+                        ></span>
+                        <span
+                          class="story-dot left-[56%] top-[57%]"
+                          data-step="2"
+                        ></span>
+                        <span
+                          class="story-dot right-[18%] top-[60%]"
+                          data-step="3"
+                        ></span>
+                        <span
+                          class="story-dot right-[4%] top-[68%]"
+                          data-step="4"
+                        ></span>
+                      </div>
+                    </div>
                   </div>
 
-                  <!-- image -->
-                  <div
-                    class="relative z-10 flex items-center justify-center h-full"
-                  >
-                    <img
-                      src="./assets/images/Gemini_Generated_Image_wkxzcwkxzcwkxzcw-removebg-preview.png"
-                      alt="Trypanosome illustration"
-                      class="w-full max-w-[760px] drop-shadow-[0_25px_45px_rgba(2,12,27,0.18)]"
-                    />
-                  </div>
+                  <!-- Right -->
+                  <div class="lg:col-span-5">
+                    <div class="story-sticky">
+                      <div id="contentParallax" class="w-full content-parallax">
+                        <span
+                          class="inline-flex items-center rounded-full bg-cyan-50 px-4 py-1 text-sm font-medium text-[#25AFB4] ring-1 ring-cyan-100"
+                        >
+                          Our Science
+                        </span>
 
-                  <!-- hotspots -->
-                  <div
-                    class="science-hotspot absolute left-[12%] top-[52%] h-4 w-4 rounded-full bg-[#25AFB4] transition-all duration-500"
-                    data-step="0"
-                  ></div>
+                        <h2
+                          class="mt-6 text-4xl font-semibold leading-[1.05] tracking-tight text-[#0A1633] sm:text-5xl"
+                        >
+                          Understanding the trypanosome
+                        </h2>
 
-                  <div
-                    class="science-hotspot absolute left-[36%] top-[42%] h-4 w-4 rounded-full bg-[#25AFB4] transition-all duration-500"
-                    data-step="1"
-                  ></div>
+                        <div class="story-card-wrap">
+                          <article class="story-card is-active" data-step="0">
+                            <div class="story-card-panel">
+                              <p
+                                class="text-sm font-semibold uppercase tracking-[0.2em] text-[#25AFB4]"
+                              >
+                                01 Motility
+                              </p>
+                              <h3
+                                class="mt-5 text-2xl font-semibold text-gray-900"
+                              >
+                                Movement is central to survival
+                              </h3>
+                              <p class="mt-5 text-lg leading-8 text-gray-600">
+                                The flagellum supports motility and helps the
+                                parasite navigate dynamic host environments.
+                              </p>
+                            </div>
+                          </article>
 
-                  <div
-                    class="science-hotspot absolute left-[53%] top-[34%] h-4 w-4 rounded-full bg-[#25AFB4] transition-all duration-500"
-                    data-step="2"
-                  ></div>
+                          <article class="story-card" data-step="1">
+                            <div class="story-card-panel">
+                              <p
+                                class="text-sm font-semibold uppercase tracking-[0.2em] text-[#25AFB4]"
+                              >
+                                02 Cell structure
+                              </p>
+                              <h3
+                                class="mt-5 text-2xl font-semibold text-gray-900"
+                              >
+                                A highly specialized cellular design
+                              </h3>
+                              <p class="mt-5 text-lg leading-8 text-gray-600">
+                                The trypanosome cell body is adapted for
+                                resilience, flexibility, and efficient
+                                environmental response.
+                              </p>
+                            </div>
+                          </article>
 
-                  <div
-                    class="science-hotspot absolute right-[24%] top-[44%] h-4 w-4 rounded-full bg-[#25AFB4] transition-all duration-500"
-                    data-step="3"
-                  ></div>
+                          <article class="story-card" data-step="2">
+                            <div class="story-card-panel">
+                              <p
+                                class="text-sm font-semibold uppercase tracking-[0.2em] text-[#25AFB4]"
+                              >
+                                03 Immune evasion
+                              </p>
+                              <h3
+                                class="mt-5 text-2xl font-semibold text-gray-900"
+                              >
+                                Antigenic variation enables persistence
+                              </h3>
+                              <p class="mt-5 text-lg leading-8 text-gray-600">
+                                Sophisticated surface variation helps
+                                trypanosomes avoid immune detection and remain
+                                within the host.
+                              </p>
+                            </div>
+                          </article>
 
-                  <div
-                    class="science-hotspot absolute right-[10%] top-[54%] h-4 w-4 rounded-full bg-[#25AFB4] transition-all duration-500"
-                    data-step="4"
-                  ></div>
-                </div>
-              </div>
-            </div>
+                          <article class="story-card" data-step="3">
+                            <div class="story-card-panel">
+                              <p
+                                class="text-sm font-semibold uppercase tracking-[0.2em] text-[#25AFB4]"
+                              >
+                                04 Host interaction
+                              </p>
+                              <h3
+                                class="mt-5 text-2xl font-semibold text-gray-900"
+                              >
+                                Survival depends on adaptation
+                              </h3>
+                              <p class="mt-5 text-lg leading-8 text-gray-600">
+                                Its biology reflects continuous adaptation to
+                                changing host conditions and selective
+                                pressures.
+                              </p>
+                            </div>
+                          </article>
 
-            <!-- Right text -->
-            <div class="lg:col-span-5">
-              <div class="flex items-center min-h-screen science-sticky">
-                <div class="w-full">
-                  <span
-                    class="inline-flex items-center rounded-full bg-cyan-50 px-4 py-1 text-sm font-medium text-[#25AFB4] ring-1 ring-cyan-100"
-                  >
-                    Our Science
-                  </span>
-
-                  <h2
-                    class="mt-6 text-5xl font-semibold tracking-tight leading-[1.05] text-[#0A1633]"
-                  >
-                    Understanding the trypanosome
-                  </h2>
-
-                  <div class="relative mt-10 min-h-[260px]">
-                    <!-- Card 1 -->
-                    <article
-                      class="science-card absolute inset-0 rounded-[2rem] border border-gray-100 bg-white p-8 shadow-[0_8px_30px_rgba(2,12,27,0.06)]"
-                      data-step="0"
-                    >
-                      <p
-                        class="text-sm font-semibold uppercase tracking-[0.18em] text-[#25AFB4]"
-                      >
-                        01 Motility
-                      </p>
-                      <h3 class="mt-4 text-2xl font-semibold text-gray-900">
-                        Movement is central to survival
-                      </h3>
-                      <p class="mt-4 text-lg leading-8 text-gray-600">
-                        The flagellum supports motility and helps the parasite
-                        navigate dynamic host environments.
-                      </p>
-                    </article>
-
-                    <!-- Card 2 -->
-                    <article
-                      class="science-card absolute inset-0 rounded-[2rem] border border-gray-100 bg-white p-8 shadow-[0_8px_30px_rgba(2,12,27,0.06)]"
-                      data-step="1"
-                    >
-                      <p
-                        class="text-sm font-semibold uppercase tracking-[0.18em] text-[#25AFB4]"
-                      >
-                        02 Cell Structure
-                      </p>
-                      <h3 class="mt-4 text-2xl font-semibold text-gray-900">
-                        A highly specialized cellular design
-                      </h3>
-                      <p class="mt-4 text-lg leading-8 text-gray-600">
-                        The trypanosome cell body is adapted for resilience,
-                        flexibility, and efficient interaction with its
-                        environment.
-                      </p>
-                    </article>
-
-                    <!-- Card 3 -->
-                    <article
-                      class="science-card absolute inset-0 rounded-[2rem] border border-gray-100 bg-white p-8 shadow-[0_8px_30px_rgba(2,12,27,0.06)]"
-                      data-step="2"
-                    >
-                      <p
-                        class="text-sm font-semibold uppercase tracking-[0.18em] text-[#25AFB4]"
-                      >
-                        03 Immune Evasion
-                      </p>
-                      <h3 class="mt-4 text-2xl font-semibold text-gray-900">
-                        Antigenic variation enables persistence
-                      </h3>
-                      <p class="mt-4 text-lg leading-8 text-gray-600">
-                        Sophisticated surface variation helps trypanosomes evade
-                        immune detection and survive within the host.
-                      </p>
-                    </article>
-
-                    <!-- Card 4 -->
-                    <article
-                      class="science-card absolute inset-0 rounded-[2rem] border border-gray-100 bg-white p-8 shadow-[0_8px_30px_rgba(2,12,27,0.06)]"
-                      data-step="3"
-                    >
-                      <p
-                        class="text-sm font-semibold uppercase tracking-[0.18em] text-[#25AFB4]"
-                      >
-                        04 Host Interaction
-                      </p>
-                      <h3 class="mt-4 text-2xl font-semibold text-gray-900">
-                        Survival depends on host adaptation
-                      </h3>
-                      <p class="mt-4 text-lg leading-8 text-gray-600">
-                        Its biology reflects a continuous adaptation to changing
-                        host conditions and selective pressures.
-                      </p>
-                    </article>
-
-                    <!-- Card 5 -->
-                    <article
-                      class="science-card absolute inset-0 rounded-[2rem] border border-gray-100 bg-white p-8 shadow-[0_8px_30px_rgba(2,12,27,0.06)]"
-                      data-step="4"
-                    >
-                      <p
-                        class="text-sm font-semibold uppercase tracking-[0.18em] text-[#25AFB4]"
-                      >
-                        05 Scientific Relevance
-                      </p>
-                      <h3 class="mt-4 text-2xl font-semibold text-gray-900">
-                        A model for discovery
-                      </h3>
-                      <p class="mt-4 text-lg leading-8 text-gray-600">
-                        These features make trypanosomes highly informative for
-                        translational research, target discovery, and platform
-                        innovation.
-                      </p>
-                    </article>
+                          <article class="story-card" data-step="4">
+                            <div class="story-card-panel">
+                              <p
+                                class="text-sm font-semibold uppercase tracking-[0.2em] text-[#25AFB4]"
+                              >
+                                05 Scientific relevance
+                              </p>
+                              <h3
+                                class="mt-5 text-2xl font-semibold text-gray-900"
+                              >
+                                A model for discovery
+                              </h3>
+                              <p class="mt-5 text-lg leading-8 text-gray-600">
+                                These features make trypanosomes highly
+                                informative for translational research, target
+                                discovery, and platform innovation.
+                              </p>
+                            </div>
+                          </article>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-
-        <!-- Scroll track -->
-        <div class="absolute inset-0 pointer-events-none -z-10">
-          <div class="h-[500vh]"></div>
         </div>
       </section>
     </main>
@@ -258,9 +435,8 @@
     <!-- Footer -->
     <footer class="bg-[#071024] py-16 text-white">
       <div
-        class="grid grid-cols-1 gap-12 px-6 mx-auto max-w-7xl lg:px-10 md:grid-cols-3"
+        class="grid grid-cols-1 gap-12 px-6 mx-auto max-w-7xl md:grid-cols-3 lg:px-10"
       >
-        <!-- Column 1 -->
         <div>
           <div class="flex items-center gap-3 mb-5">
             <a href="./index.html">
@@ -281,27 +457,9 @@
               Panosome GmbH BDC Heidelberg Carl-Friedrich-Gauß-Ring 5 69124
               Heidelberg Germany
             </p>
-            <a
-              href="#"
-              class="flex items-center gap-3 text-sm transition text-white/70 hover:text-white"
-              aria-label="LinkedIn Profile"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                class="h-8 w-8 text-[#ECFEFF]"
-                aria-hidden="true"
-              >
-                <path
-                  d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM8.34 17.34V10.37H6.02V17.34H8.34ZM7.18 9.42A1.35 1.35 0 1 0 7.18 6.72A1.35 1.35 0 1 0 7.18 9.42ZM17.98 17.34V13.5C17.98 11.44 16.88 10.48 15.42 10.48C14.24 10.48 13.71 11.13 13.41 11.59V10.37H11.09C11.12 11.18 11.09 17.34 11.09 17.34H13.41V13.45C13.41 13.24 13.43 13.03 13.49 12.88C13.66 12.46 14.03 12.02 14.68 12.02C15.54 12.02 15.88 12.67 15.88 13.63V17.34H17.98Z"
-                />
-              </svg>
-            </a>
           </div>
         </div>
 
-        <!-- Column 2 -->
         <div>
           <h3 class="mb-5 text-lg font-semibold">Quick Links</h3>
           <ul class="space-y-3 text-sm text-white/70">
@@ -338,7 +496,6 @@
           </ul>
         </div>
 
-        <!-- Column 3 -->
         <div>
           <h3 class="mb-5 text-lg font-semibold">Partner With Us</h3>
           <p class="mb-6 text-sm leading-6 text-white/70">
@@ -356,54 +513,95 @@
       </div>
     </footer>
 
-    <script src="https://unpkg.com/lucide@latest"></script>
     <script>
-            lucide.createIcons();
-      
-        document.addEventListener("DOMContentLoaded", () => {
-          const section = document.querySelector("#science-story");
-          const cards = section.querySelectorAll(".science-card");
-          const hotspots = section.querySelectorAll(".science-hotspot");
-          const totalSteps = cards.length;
+      document.addEventListener("DOMContentLoaded", () => {
+        const scrollContainer = document.getElementById("storyScroll");
+        const section = document.getElementById("trypanosoma-story");
+        const image = document.getElementById("storyImage");
+        const imageWrap = document.getElementById("parallaxImageWrap");
+        const bg = document.getElementById("parallaxBg");
+        const content = document.getElementById("contentParallax");
 
-          function setActiveStep(step) {
-            cards.forEach((card, index) => {
-              card.classList.toggle("is-active", index === step);
-            });
+        if (
+          !scrollContainer ||
+          !section ||
+          !image ||
+          !imageWrap ||
+          !bg ||
+          !content
+        ) {
+          return;
+        }
 
-            hotspots.forEach((spot, index) => {
-              spot.classList.toggle("is-active", index === step);
-            });
+        const cards = Array.from(section.querySelectorAll(".story-card"));
+        const dots = Array.from(section.querySelectorAll(".story-dot"));
+        const totalSteps = cards.length;
+
+        function setActiveStep(step) {
+          cards.forEach((card, index) => {
+            card.classList.toggle("is-active", index === step);
+          });
+
+          dots.forEach((dot, index) => {
+            dot.classList.toggle("is-active", index === step);
+          });
+        }
+
+        function updateScene() {
+          if (window.innerWidth < 1024) {
+            image.style.transform = "none";
+            imageWrap.style.transform = "none";
+            bg.style.transform = "none";
+            content.style.transform = "none";
+            cards.forEach((card) => card.classList.add("is-active"));
+            return;
           }
 
-          function updateStoryScroll() {
-            if (window.innerWidth < 1024) {
-              cards.forEach((card) => card.classList.add("is-active"));
-              return;
-            }
+          const maxScroll =
+            scrollContainer.scrollHeight - scrollContainer.clientHeight;
 
-            const rect = section.getBoundingClientRect();
-            const sectionHeight = section.offsetHeight - window.innerHeight;
+          if (maxScroll <= 0) return;
 
-            if (sectionHeight <= 0) return;
+          let progress = scrollContainer.scrollTop / maxScroll;
+          progress = Math.max(0, Math.min(1, progress));
 
-            let progress = -rect.top / sectionHeight;
-            progress = Math.max(0, Math.min(1, progress));
+          // real parallax: different layers move at different speeds
+          const bgY = progress * -60;
+          const imageWrapY = progress * -35;
+          const contentY = progress * -18;
 
-            const step = Math.min(
-              totalSteps - 1,
-              Math.floor(progress * totalSteps)
-            );
+          bg.style.transform = `translate3d(0, ${bgY}px, 0) scale(${1 + progress * 0.08})`;
+          imageWrap.style.transform = `translate3d(${progress * 18}px, ${imageWrapY}px, 0)`;
+          content.style.transform = `translate3d(0, ${contentY}px, 0)`;
 
-            setActiveStep(step);
-          }
+          // image has its own movement too
+          const scale = 1 + progress * 0.22;
+          const rotateZ = -4 + progress * 8;
+          const rotateY = -12 + progress * 24;
 
-          setActiveStep(0);
-          updateStoryScroll();
+          image.style.transform = `
+            scale(${scale})
+            rotateZ(${rotateZ}deg)
+            rotateY(${rotateY}deg)
+          `;
 
-          window.addEventListener("scroll", updateStoryScroll, { passive: true });
-          window.addEventListener("resize", updateStoryScroll);
+          const step = Math.min(
+            totalSteps - 1,
+            Math.floor(progress * totalSteps),
+          );
+
+          setActiveStep(step);
+        }
+
+        setActiveStep(0);
+        updateScene();
+
+        scrollContainer.addEventListener("scroll", updateScene, {
+          passive: true,
         });
+
+        window.addEventListener("resize", updateScene);
+      });
     </script>
   </body>
 </html>

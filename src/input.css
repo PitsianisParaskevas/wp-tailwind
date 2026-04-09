@@ -5,54 +5,72 @@
     Primary Color: #25AFB4
     Background Dark Blue: #071024
 */
-.science-story {
+
+.story-section {
   position: relative;
-  height: 500vh; /* 5 steps = 5 viewport heights */
+  height: 500vh;
 }
 
-.science-sticky {
+.story-sticky {
   position: sticky;
   top: 0;
 }
 
-.science-card {
+.story-card {
   opacity: 0;
-  transform: translateY(30px) scale(0.98);
+  transform: translateY(24px) scale(0.985);
   pointer-events: none;
   transition:
     opacity 0.45s ease,
     transform 0.45s ease;
 }
 
-.science-card.is-active {
+.story-card.is-active {
   opacity: 1;
   transform: translateY(0) scale(1);
   pointer-events: auto;
 }
 
-.science-hotspot {
-  opacity: 0.25;
-  transform: scale(1);
-  box-shadow: 0 0 0 0 rgba(37, 175, 180, 0.25);
+.story-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: rgba(37, 175, 180, 0.28);
+  border: none;
+  box-shadow: 0 0 0 18px rgba(37, 175, 180, 0.08);
+  transition:
+    transform 0.35s ease,
+    background 0.35s ease,
+    box-shadow 0.35s ease,
+    opacity 0.35s ease;
+  opacity: 0.7;
 }
 
-.science-hotspot.is-active {
+.story-dot::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 9999px;
+  background: #25afb4;
+}
+
+.story-dot.is-active {
+  transform: scale(1.18);
   opacity: 1;
-  transform: scale(1.35);
-  box-shadow: 0 0 0 12px rgba(37, 175, 180, 0.12);
+  box-shadow: 0 0 0 28px rgba(37, 175, 180, 0.12);
 }
 
 @media (max-width: 1023px) {
-  .science-story {
+  .story-section {
     height: auto;
   }
 
-  .science-sticky {
+  .story-sticky {
     position: relative;
     min-height: auto;
   }
 
-  .science-card {
+  .story-card {
     position: relative !important;
     inset: auto !important;
     opacity: 1 !important;
@@ -61,7 +79,7 @@
     margin-top: 1rem;
   }
 
-  .science-hotspot {
+  .story-dot {
     display: none;
   }
 }

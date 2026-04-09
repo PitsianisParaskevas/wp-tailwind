@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Motion Scroll Image</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #0b1220;
+        color: white;
+      }
+
+      .spacer {
+        height: 100vh;
+      }
+
+      .scene {
+        height: 150vh;
+        position: relative;
+        border: 1px solid red;
+      }
+
+      .sticky-wrap {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .image-wrap {
+        width: 420px;
+        max-width: 80vw;
+      }
+
+      .science-image {
+        width: 100%;
+        display: block;
+        transform-origin: center center;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="scene">
+      <div class="sticky-wrap">
+        <div class="image-wrap">
+          <img
+            class="science-image"
+            src="../assets/images/Gemini_Generated_Image_wkxzcwkxzcwkxzcw-removebg-preview.png"
+            alt=""
+          />
+        </div>
+      </div>
+    </section>
+
+    <script type="module">
+      import {
+        animate,
+        scroll,
+      } from "https://cdn.jsdelivr.net/npm/motion@latest/+esm";
+
+      const image = document.querySelector(".science-image");
+      const scene = document.querySelector(".scene");
+
+      scroll(
+        animate(
+          image,
+          {
+            rotate: [-8, 8],
+            scale: [0.9, 1.15],
+            y: [0, -40],
+          },
+          {
+            easing: "linear",
+          },
+        ),
+        {
+          target: scene,
+        },
+      );
+    </script>
+  </body>
+</html>

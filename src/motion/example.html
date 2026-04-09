@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scroll Image with Changing Cards</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: #111;
+        color: white;
+        font-family: Arial, sans-serif;
+      }
+
+      .scroll-section {
+        height: 400vh;
+        position: relative;
+      }
+
+      .sticky-scene {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        padding: 0 60px;
+      }
+
+      .scene-content {
+        width: 100%;
+        max-width: 1200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 80px;
+      }
+
+      .image-wrapper {
+        perspective: 1000px;
+        flex-shrink: 0;
+      }
+
+      .image-wrapper img {
+        width: 340px;
+        display: block;
+        will-change: transform;
+      }
+
+      .cards-area {
+        width: 380px;
+        height: 220px;
+        position: relative;
+      }
+
+      .info-card {
+        position: absolute;
+        inset: 0;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 24px;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+
+        opacity: 0;
+        transform: translateY(-80px) scale(0.96);
+        transition:
+          opacity 0.5s ease,
+          transform 0.5s ease;
+        pointer-events: none;
+      }
+
+      .info-card.active {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      .info-card.exit {
+        opacity: 0;
+        transform: translateY(60px) scale(0.96);
+      }
+
+      .info-card h3 {
+        font-size: 24px;
+        margin-bottom: 12px;
+      }
+
+      .info-card p {
+        font-size: 15px;
+        line-height: 1.6;
+        color: #ddd;
+      }
+
+      @media (max-width: 900px) {
+        .scene-content {
+          flex-direction: column;
+          gap: 40px;
+        }
+
+        .image-wrapper img {
+          width: 260px;
+        }
+
+        .cards-area {
+          width: 100%;
+          max-width: 360px;
+          height: 240px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="scroll-section">
+      <div class="sticky-scene">
+        <div class="scene-content">
+          <div class="image-wrapper">
+            <img
+              id="motionImg"
+              src="./assets/images/Gemini_Generated_Image_wkxzcwkxzcwkxzcw-removebg-preview.png"
+              alt="Motion image"
+            />
+          </div>
+
+          <div class="cards-area">
+            <div class="info-card active">
+              <h3>Card One</h3>
+              <p>
+                First message. This card appears at the beginning of the scroll
+                section.
+              </p>
+            </div>
+
+            <div class="info-card">
+              <h3>Card Two</h3>
+              <p>
+                As you keep scrolling, the first card leaves and this one drops
+                in from the top.
+              </p>
+            </div>
+
+            <div class="info-card">
+              <h3>Card Three</h3>
+              <p>
+                The image keeps moving while the content changes step by step.
+              </p>
+            </div>
+
+            <div class="info-card">
+              <h3>Card Four</h3>
+              <p>Final card. Replace all this text with your real content.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      const image = document.getElementById("motionImg");
+      const section = document.querySelector(".scroll-section");
+      const cards = document.querySelectorAll(".info-card");
+
+      function updateScene() {
+        const rect = section.getBoundingClientRect();
+        const sectionHeight = section.offsetHeight;
+        const windowHeight = window.innerHeight;
+
+        const progress = Math.min(
+          Math.max(
+            (windowHeight - rect.top) / (sectionHeight + windowHeight),
+            0,
+          ),
+          1,
+        );
+
+        const scale = 1 + progress * 0.8;
+        const rotateZ = -8 + progress * 16;
+        const rotateY = -20 + progress * 60;
+        const translateY = progress * -120;
+        const translateX = progress * 40;
+
+        image.style.transform = `
+          translate(${translateX}px, ${translateY}px)
+          scale(${scale})
+          rotateZ(${rotateZ}deg)
+          rotateY(${rotateY}deg)
+        `;
+
+        const totalCards = cards.length;
+        const step = 1 / totalCards;
+        let activeIndex = Math.min(totalCards - 1, Math.floor(progress / step));
+
+        cards.forEach((card, index) => {
+          card.classList.remove("active", "exit");
+
+          if (index === activeIndex) {
+            card.classList.add("active");
+          } else if (index < activeIndex) {
+            card.classList.add("exit");
+          }
+        });
+      }
+
+      window.addEventListener("scroll", updateScene);
+      window.addEventListener("load", updateScene);
+    </script>
+  </body>
+</html>
