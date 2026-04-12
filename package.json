@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "watch": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/output.css --watch"
+    "watch": "npx @tailwindcss/cli -i ./docs/input.css -o ./docs/dist/output.css --watch",
+    "build": "npx @tailwindcss/cli -i ./docs/input.css -o ./docs/dist/output.css --minify"
   },
   "keywords": [],
   "author": "",
