@@ -1,0 +1,31 @@
+.hero-reveal {
+  opacity: 0;
+  transform: translateY(-28px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+  will-change: opacity, transform;
+}
+
+.hero-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-image-wrap {
+  overflow: hidden;
+}
+
+.hero-image {
+  transform: scale(1.08);
+  opacity: 0;
+  transition:
+    transform 1.4s ease,
+    opacity 1.2s ease;
+  will-change: transform, opacity;
+}
+
+.hero-image.is-visible {
+  transform: scale(1);
+  opacity: 1;
+}
