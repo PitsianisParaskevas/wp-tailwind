@@ -193,56 +193,244 @@
         </div>
       </section>
 
-      <!-- Our Way -->
-      <section class="py-20 bg-slate-50 lg:py-24">
-        <div
-          class="grid items-center gap-12 px-6 mx-auto max-w-7xl lg:grid-cols-2 lg:px-10"
-        >
-          <div>
+      <!-- Proof Section -->
+      <section class="py-20 bg-white lg:py-28">
+        <div class="px-6 mx-auto max-w-7xl lg:px-10">
+          <!-- Intro -->
+          <div class="max-w-3xl mx-auto mb-16 text-center">
             <p
-              class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-[#25AFB4]"
+              class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#25AFB4]"
             >
-              Our Way
+              Proof
             </p>
-
             <h2
               class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl"
             >
-              Pioneering New Possibilities In Antibody Generation
+              Why better gastric cancer detection matters
             </h2>
-
-            <p class="mt-6 text-lg leading-8 text-slate-600">
-              Our proprietary VAST platform enables the efficient generation of
-              high-affinity antibodies against traditionally intractable small
-              targets, inspired by the natural biology of the African
-              trypanosome.
-            </p>
-
-            <a
-              href="#how-it-works"
-              class="inline-block mt-8 rounded-md bg-[#25AFB4] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1f979b]"
-            >
-              Learn more about VAST
-            </a>
           </div>
 
-          <div class="relative">
+          <!-- Row -->
+          <div class="grid gap-12 lg:grid-cols-3">
+            <!-- Item 1 -->
             <div
-              class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-lg"
+              class="relative text-center lg:border-r lg:border-[#bee6e7] lg:px-8"
+            >
+              <h3 class="mb-4 text-xl font-semibold text-slate-900">
+                Current diagnostic challenges
+              </h3>
+
+              <p class="max-w-sm mx-auto text-base leading-7 text-slate-600">
+                Targets multiple sequences in one reaction. DNA barcoding
+                requires different optimal temperatures at each step and depends
+                on expensive reagents and specialised equipment.
+              </p>
+            </div>
+
+            <!-- Item 2 -->
+            <div
+              class="relative text-center lg:border-r lg:border-[#bee6e7] lg:px-8"
+            >
+              <h3 class="mb-4 text-xl font-semibold text-slate-900">
+                A growing global burden
+              </h3>
+
+              <p class="max-w-sm mx-auto text-base leading-7 text-slate-600">
+                More than 60% of gastric cancer patients are diagnosed at later
+                stages. Over 1 million people worldwide are diagnosed each year,
+                and more than 760,000 people die from the disease.
+              </p>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="relative text-center lg:px-8">
+              <h3 class="mb-4 text-xl font-semibold text-slate-900">
+                Late diagnosis costs lives
+              </h3>
+
+              <p class="max-w-sm mx-auto text-base leading-7 text-slate-600">
+                Gastric cancer is the 5th leading cause of cancer deaths
+                worldwide. Survival drops to less than 20% for patients
+                diagnosed at stage-4, highlighting the urgent need for earlier
+                detection.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Way / Scrollytelling Section -->
+      <section id="our-way-story" class="relative h-[300vh] bg-black">
+        <div class="sticky top-0 h-screen overflow-hidden">
+          <!-- Background image layers -->
+          <div class="absolute inset-0">
+            <img
+              src="./assets/images/our-way-1.jpg"
+              alt="Abstract biotech platform"
+              class="absolute inset-0 object-cover object-center w-full h-full opacity-100 story-bg"
+              data-bg="1"
+            />
+            <img
+              src="./assets/images/our-way-2.jpg"
+              alt="Dense biological surface mechanism"
+              class="absolute inset-0 object-cover object-center w-full h-full opacity-0 story-bg"
+              data-bg="2"
+            />
+            <img
+              src="./assets/images/our-way-3.jpg"
+              alt="Antibody generation and immune response"
+              class="absolute inset-0 object-cover object-center w-full h-full opacity-0 story-bg"
+              data-bg="3"
+            />
+          </div>
+
+          <!-- Dark overlay -->
+          <div class="absolute inset-0 bg-black/45"></div>
+
+          <!-- Optional soft gradient overlay -->
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-black/40"
+          ></div>
+
+          <!-- Content -->
+          <div class="relative z-10 h-full">
+            <!-- Step 1 -->
+            <div
+              class="absolute inset-0 flex items-center opacity-100 story-step"
+              data-step="1"
             >
               <div
-                class="flex aspect-[4/3] items-center justify-center rounded-[1.5rem] bg-gradient-to-br from-cyan-100 via-white to-slate-100"
+                class="grid w-full grid-cols-1 gap-10 px-6 mx-auto max-w-7xl lg:grid-cols-2 lg:px-10"
               >
-                <div class="relative w-64 h-64">
-                  <div
-                    class="absolute inset-0 rounded-full border-[24px] border-[#25AFB4]/20"
-                  ></div>
-                  <div
-                    class="absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full border-[18px] border-[#25AFB4]/40"
-                  ></div>
-                  <div
-                    class="absolute left-1/2 top-1/2 h-20 w-20 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#25AFB4]"
-                  ></div>
+                <div class="max-w-2xl">
+                  <p
+                    class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-[#25AFB4]"
+                  >
+                    Our Way
+                  </p>
+
+                  <h2
+                    class="text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl"
+                  >
+                    Pioneering New Possibilities In Antibody Generation
+                  </h2>
+                </div>
+
+                <div
+                  class="max-w-xl border rounded-3xl border-white/10 bg-white/15 p-7 backdrop-blur-lg lg:ml-auto"
+                >
+                  <p
+                    class="text-base leading-7 text-white/90 sm:text-lg sm:leading-8"
+                  >
+                    Our proprietary VAST platform enables the efficient
+                    generation of high-affinity antibodies against traditionally
+                    intractable small targets, inspired by the natural biology
+                    of the African trypanosome.
+                  </p>
+
+                  <a
+                    href="/vast-platform"
+                    class="mt-8 inline-flex items-center rounded-full border border-[#25AFB4]/40 bg-[#25AFB4] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#1f979b]"
+                  >
+                    Learn more about VAST
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div
+              class="absolute inset-0 flex items-center opacity-0 story-step"
+              data-step="2"
+            >
+              <div
+                class="grid w-full grid-cols-1 gap-10 px-6 mx-auto max-w-7xl lg:grid-cols-2 lg:px-10"
+              >
+                <div class="max-w-2xl">
+                  <p
+                    class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-[#25AFB4]"
+                  >
+                    Our Way
+                  </p>
+
+                  <h2
+                    class="text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl"
+                  >
+                    Panosomic capabilities, unlocked
+                  </h2>
+                </div>
+
+                <div
+                  class="max-w-xl border rounded-3xl border-white/10 bg-white/15 p-7 backdrop-blur-lg lg:ml-auto"
+                >
+                  <div class="space-y-5">
+                    <p
+                      class="text-base leading-7 text-white/90 sm:text-lg sm:leading-8"
+                    >
+                      On the surface of the trypanosome parasite lies a VSG
+                      protein. And then another. And another. A whopping 10
+                      million VSG copies make for a highly immunogenic surface,
+                      which can trigger the release of antibodies against the
+                      protein.
+                    </p>
+
+                    <p
+                      class="text-base leading-7 text-white/90 sm:text-lg sm:leading-8"
+                    >
+                      Leveraging this biological phenomenon, we engineered VSGs
+                      to support an enzymatic reaction that allows desired
+                      antigens — including small epitopes — to latch onto VSGs
+                      and densely coat the trypanosome surface.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div
+              class="absolute inset-0 flex items-center opacity-0 story-step"
+              data-step="3"
+            >
+              <div
+                class="grid w-full grid-cols-1 gap-10 px-6 mx-auto max-w-7xl lg:grid-cols-2 lg:px-10"
+              >
+                <div class="max-w-2xl">
+                  <p
+                    class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-[#25AFB4]"
+                  >
+                    Our Way
+                  </p>
+
+                  <h2
+                    class="text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl"
+                  >
+                    An antibody harvest to feed innovation
+                  </h2>
+                </div>
+
+                <div
+                  class="max-w-xl border rounded-3xl border-white/10 bg-white/15 p-7 backdrop-blur-lg lg:ml-auto"
+                >
+                  <div class="space-y-5">
+                    <p
+                      class="text-base leading-7 text-white/90 sm:text-lg sm:leading-8"
+                    >
+                      By mimicking the dense, repetitive antigen presentation of
+                      the VSG coat, we effectively transform the trypanosome
+                      surface into a one-of-a-kind molecular display platform
+                      for eliciting a strong immune reaction.
+                    </p>
+
+                    <p
+                      class="text-base leading-7 text-white/90 sm:text-lg sm:leading-8"
+                    >
+                      This leads to the generation of high-affinity antibodies
+                      specific to the epitope of interest. With highly selective
+                      screening, we funnel our antibody harvest into the most
+                      promising assets for rapid development.
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -250,362 +438,127 @@
         </div>
       </section>
 
-      <!-- How it works -->
-      <section id="how-it-works" class="py-20 lg:py-24">
+      <!-- Advantage -->
+      <section class="py-20 bg-white lg:py-28">
         <div class="px-6 mx-auto max-w-7xl lg:px-10">
-          <div class="max-w-3xl">
-            <p
-              class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-[#25AFB4]"
-            >
-              How It Works
-            </p>
-
-            <h2
-              class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl"
-            >
-              Panosomic capabilities, unlocked
-            </h2>
-          </div>
-
-          <div class="mt-12 space-y-8">
-            <article
-              class="grid items-center gap-10 rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm lg:grid-cols-2"
-            >
-              <div>
-                <span
-                  class="inline-flex rounded-full bg-cyan-50 px-3 py-1 text-sm font-semibold text-[#25AFB4]"
-                >
-                  Step 1
-                </span>
-
-                <h3 class="mt-4 text-2xl font-semibold text-slate-900">
-                  A highly immunogenic biological surface
-                </h3>
-
-                <p class="mt-4 text-base leading-7 text-slate-600">
-                  On the surface of the trypanosome parasite lies a dense coat
-                  of VSG proteins. Millions of copies create a highly
-                  immunogenic surface that naturally triggers strong antibody
-                  production.
-                </p>
-              </div>
-
-              <div
-                class="flex min-h-[300px] items-center justify-center rounded-[1.5rem] bg-slate-50 p-8"
-              >
-                <div class="grid grid-cols-6 gap-3">
-                  <span class="h-6 w-6 rounded-full bg-[#25AFB4]"></span>
-                  <span class="h-6 w-6 rounded-full bg-[#25AFB4]"></span>
-                  <span class="h-6 w-6 rounded-full bg-[#25AFB4]"></span>
-                  <span class="h-6 w-6 rounded-full bg-[#25AFB4]"></span>
-                  <span class="h-6 w-6 rounded-full bg-[#25AFB4]"></span>
-                  <span class="h-6 w-6 rounded-full bg-[#25AFB4]"></span>
-                  <span class="h-6 w-6 rounded-full bg-[#25AFB4]"></span>
-                  <span class="h-6 w-6 rounded-full bg-[#25AFB4]"></span>
-                  <span class="h-6 w-6 rounded-full bg-[#25AFB4]"></span>
-                  <span class="h-6 w-6 rounded-full bg-[#25AFB4]"></span>
-                  <span class="h-6 w-6 rounded-full bg-[#25AFB4]"></span>
-                  <span class="h-6 w-6 rounded-full bg-[#25AFB4]"></span>
-                </div>
-              </div>
-            </article>
-
-            <article
-              class="grid items-center gap-10 rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm lg:grid-cols-2"
-            >
-              <div class="order-2 lg:order-1">
-                <div
-                  class="flex min-h-[300px] items-center justify-center rounded-[1.5rem] bg-slate-50 p-8"
-                >
-                  <div class="relative w-56 h-56">
-                    <div
-                      class="absolute inset-0 rounded-full border-[18px] border-slate-300"
-                    ></div>
-
-                    <span
-                      class="absolute left-[18%] top-[12%] h-6 w-6 rounded-full bg-[#25AFB4]"
-                    ></span>
-                    <span
-                      class="absolute right-[18%] top-[18%] h-6 w-6 rounded-full bg-[#25AFB4]"
-                    ></span>
-                    <span
-                      class="absolute left-[12%] bottom-[24%] h-6 w-6 rounded-full bg-[#25AFB4]"
-                    ></span>
-                    <span
-                      class="absolute right-[16%] bottom-[18%] h-6 w-6 rounded-full bg-[#25AFB4]"
-                    ></span>
-                    <span
-                      class="absolute w-12 h-12 -translate-x-1/2 -translate-y-1/2 rounded-full left-1/2 top-1/2 bg-slate-800"
-                    ></span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="order-1 lg:order-2">
-                <span
-                  class="inline-flex rounded-full bg-cyan-50 px-3 py-1 text-sm font-semibold text-[#25AFB4]"
-                >
-                  Step 2
-                </span>
-
-                <h3 class="mt-4 text-2xl font-semibold text-slate-900">
-                  Engineered antigen presentation
-                </h3>
-
-                <p class="mt-4 text-base leading-7 text-slate-600">
-                  We engineered VSGs to support an enzymatic reaction that
-                  allows desired antigens, including small epitopes, to latch
-                  onto VSGs and densely coat the trypanosome surface.
-                </p>
-              </div>
-            </article>
-
-            <article
-              class="grid items-center gap-10 rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm lg:grid-cols-2"
-            >
-              <div>
-                <span
-                  class="inline-flex rounded-full bg-cyan-50 px-3 py-1 text-sm font-semibold text-[#25AFB4]"
-                >
-                  Step 3
-                </span>
-
-                <h3 class="mt-4 text-2xl font-semibold text-slate-900">
-                  An antibody harvest to feed innovation
-                </h3>
-
-                <p class="mt-4 text-base leading-7 text-slate-600">
-                  By mimicking dense, repetitive antigen presentation, the VAST
-                  platform elicits a strong immune reaction, enabling the
-                  generation and selective screening of high-affinity antibodies
-                  against the epitope of interest.
-                </p>
-              </div>
-
-              <div
-                class="flex min-h-[300px] items-center justify-center rounded-[1.5rem] bg-slate-50 p-8"
-              >
-                <div class="space-y-4">
-                  <div class="h-12 w-56 rounded-full bg-[#25AFB4]/20"></div>
-                  <div class="h-12 w-64 rounded-full bg-[#25AFB4]/40"></div>
-                  <div class="h-12 w-72 rounded-full bg-[#25AFB4]/70"></div>
-                  <div class="h-12 w-60 rounded-full bg-[#25AFB4]"></div>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Advantages -->
-      <section class="py-20 bg-slate-50 lg:py-24">
-        <div class="px-6 mx-auto max-w-7xl lg:px-10">
+          <!-- Intro -->
           <div class="max-w-3xl mx-auto text-center">
             <p
-              class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-[#25AFB4]"
+              class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#25AFB4]"
             >
               Our Advantage
             </p>
 
             <h2
-              class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl"
+              class="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl"
             >
-              Small Targets, VAST Gains
+              Small Targets, VAST Gains*
             </h2>
 
-            <p class="mt-5 text-lg leading-8 text-slate-600">
-              VAST isn’t just cool biology. It delivers.
+            <p class="mt-6 text-lg leading-8 text-slate-600">
+              Our platform is designed to unlock antibody discovery
+              opportunities where conventional approaches often fall short.
             </p>
           </div>
 
+          <!-- Advantage Cards -->
           <div class="grid gap-6 mt-14 md:grid-cols-2 xl:grid-cols-4">
-            <article
-              class="p-8 bg-white shadow-sm rounded-3xl ring-1 ring-slate-200"
-            >
-              <h3 class="text-xl font-semibold text-slate-900">Versatile</h3>
-              <p class="mt-4 text-base leading-7 text-slate-600">
-                Supports a wide array of targets including sugars, peptides, and
-                toxins across different disease indications.
-              </p>
-            </article>
-
-            <article
-              class="p-8 bg-white shadow-sm rounded-3xl ring-1 ring-slate-200"
+            <div
+              class="text-center border rounded-3xl border-slate-200 bg-slate-50 p-7"
             >
               <h3 class="text-xl font-semibold text-slate-900">
-                Adjuvant-free
+                Generate strong binders against difficult small targets
               </h3>
               <p class="mt-4 text-base leading-7 text-slate-600">
-                Effectively generates antibodies even without extra adjuvants in
-                the formulation.
+                VAST is built to support the efficient generation of
+                high-affinity antibodies against epitopes and molecular targets
+                that have historically been difficult to address with
+                traditional approaches.
               </p>
-            </article>
+            </div>
 
-            <article
-              class="p-8 bg-white shadow-sm rounded-3xl ring-1 ring-slate-200"
+            <div
+              class="text-center border rounded-3xl border-slate-200 bg-slate-50 p-7"
             >
               <h3 class="text-xl font-semibold text-slate-900">
-                Stronger response
+                Turn biological density into a discovery advantage
               </h3>
               <p class="mt-4 text-base leading-7 text-slate-600">
-                A substantially larger immunogen than standard carriers can
-                provoke a more powerful antibody-eliciting response.
+                By leveraging the naturally dense VSG surface of the
+                trypanosome, VAST enables highly repetitive antigen display that
+                helps drive a stronger and more effective immune response.
               </p>
-            </article>
+            </div>
 
-            <article
-              class="p-8 bg-white shadow-sm rounded-3xl ring-1 ring-slate-200"
+            <div
+              class="text-center border rounded-3xl border-slate-200 bg-slate-50 p-7"
             >
-              <h3 class="text-xl font-semibold text-slate-900">Targeted</h3>
+              <h3 class="text-xl font-semibold text-slate-900">
+                Identify the most promising candidates faster
+              </h3>
               <p class="mt-4 text-base leading-7 text-slate-600">
-                Generates antibodies with high affinity and excellent binding to
-                small targets, supporting multiple applications.
+                Our discovery workflow combines powerful immune stimulation with
+                highly selective screening, helping us focus quickly on
+                antibodies with the strongest specificity and development
+                potential.
               </p>
-            </article>
+            </div>
+
+            <div
+              class="text-center border rounded-3xl border-slate-200 bg-slate-50 p-7"
+            >
+              <h3 class="text-xl font-semibold text-slate-900">
+                Create opportunities across multiple target classes
+              </h3>
+              <p class="mt-4 text-base leading-7 text-slate-600">
+                From small epitopes to challenging molecular targets, VAST
+                offers a flexible platform approach that can expand what is
+                possible in therapeutic and diagnostic antibody development.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- CTA -->
-      <section class="py-20 lg:py-24">
+      <section class="pb-20 bg-white lg:pb-28">
         <div class="px-6 mx-auto max-w-7xl lg:px-10">
           <div
-            class="grid gap-8 rounded-[2rem] bg-[#071024] p-10 text-white lg:grid-cols-2 lg:p-14"
+            class="w-full rounded-[2rem] bg-slate-900 px-8 py-16 text-center text-white lg:px-12 lg:py-20"
           >
-            <div>
-              <p
-                class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-cyan-300"
+            <div class="max-w-3xl mx-auto">
+              <h3
+                class="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl"
               >
-                Next Step
+                VAST isn’t just cool biology. It delivers.
+              </h3>
+
+              <p class="mt-5 text-lg leading-8 text-white/75">
+                Discover how our platform translates differentiated biology into
+                meaningful antibody assets and development opportunities.
               </p>
-              <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">
-                Discover how our science translates into real assets
-              </h2>
-              <p class="max-w-xl mt-5 text-base leading-7 text-white/70">
-                Explore our pipeline and see how our platform supports
-                therapeutic development across multiple target classes.
-              </p>
-              <a
-                href="./pipeline.html"
-                class="inline-block mt-8 rounded-md bg-[#25AFB4] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1f979b]"
+
+              <div
+                class="flex flex-col items-center justify-center gap-5 mt-10 sm:flex-row"
               >
-                Discover our assets
-              </a>
+                <a
+                  href="/assets"
+                  class="inline-flex items-center rounded-full bg-[#25AFB4] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#1f979b]"
+                >
+                  Discover our assets
+                </a>
+
+                <div class="text-center">
+                  <p class="text-sm text-white/60">Got an idea or question?</p>
+                  <a
+                    href="/contact"
+                    class="inline-block mt-1 text-sm font-semibold text-white underline decoration-white/30 underline-offset-4"
+                  >
+                    Contact us
+                  </a>
+                </div>
+              </div>
             </div>
-
-            <div>
-              <p
-                class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-cyan-300"
-              >
-                Contact
-              </p>
-              <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">
-                Got an idea or question?
-              </h2>
-              <p class="max-w-xl mt-5 text-base leading-7 text-white/70">
-                Let’s talk about collaboration, platform applications, or
-                scientific questions related to our technology.
-              </p>
-              <a
-                href="./contact.html"
-                class="inline-block px-6 py-3 mt-8 text-sm font-semibold text-white transition border rounded-md border-white/20 bg-white/10 hover:bg-white/20"
-              >
-                Contact us
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Resources -->
-      <section class="py-20 bg-slate-50 lg:py-24">
-        <div class="px-6 mx-auto max-w-7xl lg:px-10">
-          <div class="max-w-3xl">
-            <p
-              class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-[#25AFB4]"
-            >
-              Resources
-            </p>
-
-            <h2
-              class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl"
-            >
-              Dive Deeper Into Our Science
-            </h2>
-          </div>
-
-          <div class="mt-12 space-y-5">
-            <article
-              class="p-6 bg-white border shadow-sm rounded-3xl border-slate-200"
-            >
-              <div
-                class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
-              >
-                <div>
-                  <h3 class="text-xl font-semibold text-slate-900">
-                    Paper Gkeka
-                  </h3>
-                  <p class="mt-2 text-sm leading-6 text-slate-500">
-                    Author 1, Author 2, Author 3, Author 4
-                  </p>
-                </div>
-
-                <a
-                  href="#"
-                  class="inline-flex w-fit rounded-md border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-[#25AFB4] hover:text-[#25AFB4]"
-                >
-                  Read paper
-                </a>
-              </div>
-            </article>
-
-            <article
-              class="p-6 bg-white border shadow-sm rounded-3xl border-slate-200"
-            >
-              <div
-                class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
-              >
-                <div>
-                  <h3 class="text-xl font-semibold text-slate-900">
-                    Paper Triller
-                  </h3>
-                  <p class="mt-2 text-sm leading-6 text-slate-500">
-                    Author 1, Author 2, Author 3, Author 4
-                  </p>
-                </div>
-
-                <a
-                  href="#"
-                  class="inline-flex w-fit rounded-md border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-[#25AFB4] hover:text-[#25AFB4]"
-                >
-                  Read paper
-                </a>
-              </div>
-            </article>
-
-            <article
-              class="p-6 bg-white border shadow-sm rounded-3xl border-slate-200"
-            >
-              <div
-                class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
-              >
-                <div>
-                  <h3 class="text-xl font-semibold text-slate-900">
-                    Paper Urban
-                  </h3>
-                  <p class="mt-2 text-sm leading-6 text-slate-500">
-                    Author 1, Author 2, Author 3, Author 4
-                  </p>
-                </div>
-
-                <a
-                  href="#"
-                  class="inline-flex w-fit rounded-md border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-[#25AFB4] hover:text-[#25AFB4]"
-                >
-                  Read paper
-                </a>
-              </div>
-            </article>
           </div>
         </div>
       </section>
@@ -692,6 +645,8 @@
       </div>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
     <script src="./assets/js/science.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
